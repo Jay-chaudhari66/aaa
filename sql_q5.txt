@@ -1,0 +1,42 @@
+CREATE DATABASE q5;
+GO
+
+USE q5;
+GO
+
+CREATE TABLE Manufacturer
+(
+    ManufacturerId INT IDENTITY(1,1) PRIMARY KEY,
+    ManufacturerName VARCHAR(100) NOT NULL
+);
+GO
+
+CREATE TABLE MobileInfo
+(
+    MobileId INT IDENTITY(1,1) PRIMARY KEY,
+    MobileName VARCHAR(100) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL,
+    Ram INT NOT NULL,
+    Storage INT NOT NULL,
+    ManufacturerId INT NOT NULL,
+
+    CONSTRAINT FK_MobileInfo_Manufacturer
+        FOREIGN KEY (ManufacturerId)
+        REFERENCES Manufacturer(ManufacturerId)
+);
+GO
+
+INSERT INTO Manufacturer (ManufacturerName)
+VALUES
+('a'),
+('b'),
+('c');
+GO
+
+INSERT INTO MobileInfo
+(MobileName, Price, Ram, Storage, ManufacturerId)
+VALUES
+('x', 10000, 4, 64, 1),
+('y', 15000, 6, 128, 2),
+('z', 20000, 8, 256, 3);
+GO

@@ -1,0 +1,40 @@
+CREATE DATABASE q6;
+GO
+
+USE q6;
+GO
+
+CREATE TABLE Department
+(
+    DepartmentId INT IDENTITY(1,1) PRIMARY KEY,
+    DepartmentName VARCHAR(100) NOT NULL
+);
+GO
+
+CREATE TABLE Faculty
+(
+    FacultyId INT IDENTITY(1,1) PRIMARY KEY,
+    FacultyName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    DepartmentId INT NOT NULL,
+
+    CONSTRAINT FK_Faculty_Department
+        FOREIGN KEY (DepartmentId)
+        REFERENCES Department(DepartmentId)
+);
+GO
+
+INSERT INTO Department (DepartmentName)
+VALUES
+('a'),
+('b'),
+('c');
+GO
+
+INSERT INTO Faculty
+(FacultyName, Email, DepartmentId)
+VALUES
+('x', 'x@example.com', 1),
+('y', 'y@example.com', 2),
+('z', 'z@example.com', 3);
+GO
